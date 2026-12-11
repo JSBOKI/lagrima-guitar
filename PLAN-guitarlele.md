@@ -9,6 +9,9 @@ verification script `test/glcheck.mjs`. Songs not yet arranged show “Guitarlel
 To add a song: arrange it in `js/instrument.js` (add it to `SONGS`, map its lessons in `songOfLesson`,
 add chord shapes for both modes), extend `test/glcheck.mjs`, bump the cache name in `sw.js`.
 
+Little Drummer Boy (unit 12, added 2026-12-11) is arranged in both guitarlele modes. It is an original
+drum-carol study, not a transcription of the 1941 melody.
+
 ## Songs first (≈2 per day, unit order)
 
 | Day | Date | Songs | Notes |

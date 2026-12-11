@@ -96,6 +96,7 @@ const SONG_GROUPS = [
   { id: "classical2", title: "", song: "Asturias (Leyenda)", sub: "Albéniz · Segovia’s guitar version in E minor · no capo", items: LESSONS.filter((l) => l.unit === "u11").map((l) => ({ kind: "lesson", id: l.id })) },
   { id: "folk", title: "Folk & Appalachian", items: LESSONS.filter((l) => l.unit === "u9").map((l) => ({ kind: "lesson", id: l.id })) },
   { id: "rock", title: "Rock / Pop", song: "Every Breath You Take", sub: "The Police · Sting · A♭ · ~117 bpm", items: LESSONS.filter((l) => l.unit === "u10").map((l) => ({ kind: "lesson", id: l.id })) },
+  { id: "holiday", title: "Holiday", song: "Little Drummer Boy", sub: "Drum-carol study · G major · march cell · original arrangement, no lyrics", items: LESSONS.filter((l) => l.unit === "u12").map((l) => ({ kind: "lesson", id: l.id })) },
 ];
 const escH = (t) => String(t).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
 function renderSongs() {
@@ -109,7 +110,7 @@ function renderSongs() {
 }
 function renderTech() {
   const cs = course.stats();
-  const techUnits = UNITS.filter((u) => !["u9", "u10", "u11"].includes(u.id));
+  const techUnits = UNITS.filter((u) => !["u9", "u10", "u11", "u12"].includes(u.id));
   $("techRoot").innerHTML = `<div class="card hero"><div><h2>Learn</h2><p class="muted">Technique, courses and exercises. Songs are in <a href="#" data-goto="songs">Songs</a>; tuner, metronome and the fretboard trainer are in <a href="#" data-goto="tools">Tools</a>.</p></div></div>
     <div class="group-h">Fingerpicking course · steel string</div>
     <button class="card hub-card" type="button" data-goto="course"><div class="kicker">${cs.done} of ${cs.total} lessons · ${cs.units}/${cs.unitTotal} units</div><h2>🪕 Fingerpicking course</h2>
@@ -123,7 +124,7 @@ function renderTech() {
       <li><div><div class="t">📚 Sources &amp; videos</div><div class="meta">Background, editions and recommended lessons</div></div><button class="btn tiny" type="button" data-goto="learn">Open</button></li>
     </ul></div>
     <div class="group-h">Song-specific drills</div>
-    <div class="card"><p class="small">The “Every Breath You Take” add9 stretch and arpeggio drills are with the song under <a href="#" data-goto="songs">Songs › Rock / Pop</a>; the Asturias pedal, tremolo-style and rasgueado drills are under Songs › Classical.</p></div>`;
+    <div class="card"><p class="small">The “Every Breath You Take” add9 stretch and arpeggio drills are with the song under <a href="#" data-goto="songs">Songs › Rock / Pop</a>; the Asturias pedal, tremolo-style and rasgueado drills are under Songs › Classical; the Little Drummer Boy march cell and phrases are under Songs › Holiday.</p></div>`;
 }
 document.addEventListener("click", (e) => { const b = e.target.closest("[data-song]"); if (b) { goto("course"); course.openLesson(b.dataset.song, { force: true, back: "songs" }); } });
 window.addEventListener("guitar-goto", (e) => goto(e.detail));
