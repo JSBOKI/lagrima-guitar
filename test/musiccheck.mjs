@@ -95,9 +95,12 @@ if ([...NATURAL_PCS].join(",") !== "0,2,4,5,7,9,11") errors.push("naturals");
 // Units cover every lesson, in order, and the named tunes exist.
 const unitIds = new Set(UNITS.map((u) => u.id));
 for (const l of LESSONS) if (!unitIds.has(l.unit)) errors.push("orphan " + l.id);
-for (const id of ["u9-wildwood", "u9-yard", "u9-shady", "u9-cripple", "u9-shen", "u9-sorrow"]) {
+for (const id of ["u9-wildwood", "u9-yard", "u9-shady", "u9-cripple", "u9-shen", "u9-sorrow", "ldb-cell", "ldb-call", "ldb-answer", "ldb-refrain", "ldb-all"]) {
   if (!LESSONS.some((l) => l.id === id)) errors.push("missing " + id);
 }
+const ldb = LESSONS.filter((l) => l.unit === "u12");
+if (ldb.length !== 5) errors.push("expected 5 Little Drummer Boy lessons, got " + ldb.length);
+if (!UNITS.some((u) => u.id === "u12" && u.open)) errors.push("u12 should be an open song-study unit");
 if (LESSONS.some((l) => /freight train/i.test(l.title))) errors.push("Freight Train title should not be used");
 
 // Chord-tone sanity already in validateAll. Spot-check C root/fifth strings.

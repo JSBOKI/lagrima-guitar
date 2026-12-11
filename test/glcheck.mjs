@@ -13,14 +13,37 @@ if (process.env.GL_CHILD) {
   await import("../js/instrument.js");
   const lag = MEASURES.map((M) => ({ n: M.n, notes: M.notes.map((t) => [t[0], t[2], t[3], t[6], t[7] && t[7].t ? 1 : 0]), barres: M.barres || [] }));
   const ebyt = LESSONS.filter((l) => l.unit === "u10").map((l) => ({ id: l.id, tuning: l.tuning, notes: ct.soundedNotes(l).map((n) => n.midi), shapes: ct.parseLesson(l).v1.map((b) => b.flatMap((e) => e.notes.map((n) => n.s + "." + n.f))) }));
-  console.log(JSON.stringify({ lag, ebyt, errs: ct.validateAll() }));
+  const pack = (l) => {
+    const parsed = ct.parseLesson(l);
+    const notes = (voice) => ct.soundedNotes(l, voice).map((n) => n.midi);
+    return { id: l.id, tuning: l.tuning, v1: notes("v1"), v2: notes("v2"), shapes: parsed.v1.map((b) => b.flatMap((e) => e.notes.map((n) => n.s + "." + n.f))) };
+  };
+  const ldb = LESSONS.filter((l) => l.unit === "u12").map(pack);
+  const { CHORD_LIB } = await import("../js/chordlib.js");
+  const fingerErrs = [];
+  for (const l of LESSONS) {
+    if (l.unit !== "u12") continue;
+    const per = Array.isArray(l.chords) ? l.chords : null;
+    const { v1, v2 } = ct.parseLesson(l);
+    [v1, v2].forEach((bars) => bars && bars.forEach((bar, bi) => {
+      const cid = per ? per[bi] : l.chords;
+      const ch = CHORD_LIB[cid];
+      if (!ch) { fingerErrs.push(l.id + " missing chord " + cid); return; }
+      for (const ev of bar) for (const n of ev.notes || []) {
+        if (!n.lf || !n.f) continue;
+        const k = 6 - n.s;
+        if (ch.frets[k] === n.f && ch.fingers[k] !== n.lf) fingerErrs.push(`${l.id} bar ${bi + 1}: ${n.s}.${n.f} finger ${n.lf}, ${cid} says ${ch.fingers[k]}`);
+      }
+    }));
+  }
+  console.log(JSON.stringify({ lag, ebyt, ldb, errs: ct.validateAll().concat(fingerErrs) }));
   process.exit(0);
 }
 
 const run = (ls) => JSON.parse(execFileSync(process.execPath, [here], { env: { ...process.env, GL_CHILD: JSON.stringify(ls) } }).toString());
 const G = { 1: 64, 2: 59, 3: 55, 4: 50, 5: 45, 6: 40 }, L = { 1: 69, 2: 64, 3: 60, 4: 55, 5: 50, 6: 45 };
 const errors = [];
-const counts = { chords: 0, lagShapes: 0, lagKey: 0, lagKeyOct: 0, ebytShapes: 0, ebytKey: 0, ebytKeyOct: {} };
+const counts = { chords: 0, lagShapes: 0, lagKey: 0, lagKeyOct: 0, ebytShapes: 0, ebytKey: 0, ebytKeyOct: {}, ldbShapes: 0, ldbKey: 0, ldbKeyOct: {} };
 
 // 1. Chord shapes
 globalThis.localStorage = { getItem: () => null, setItem() {} };
@@ -42,8 +65,8 @@ for (const id of inst.GL_CHORD_IDS) {
 }
 
 // 2. Tabs
-const g = run({}), ls = run({ "gc-instrument": "guitarlele", "gc-lele-mode-lagrima": "shapes", "gc-lele-mode-ebyt": "shapes" }),
-  lk = run({ "gc-instrument": "guitarlele", "gc-lele-mode-lagrima": "key", "gc-lele-mode-ebyt": "key" });
+const g = run({}), ls = run({ "gc-instrument": "guitarlele", "gc-lele-mode-lagrima": "shapes", "gc-lele-mode-ebyt": "shapes", "gc-lele-mode-ldb": "shapes" }),
+  lk = run({ "gc-instrument": "guitarlele", "gc-lele-mode-lagrima": "key", "gc-lele-mode-ebyt": "key", "gc-lele-mode-ldb": "key" });
 for (const r of [g, ls, lk]) if (r.errs.length) errors.push("validateAll: " + r.errs.join("; "));
 g.lag.forEach((M, i) => {
   const S = ls.lag[i], K = lk.lag[i];
@@ -67,6 +90,24 @@ g.ebyt.forEach((l, i) => {
     const d = K.notes[j] - m;
     if (((d % 12) + 12) % 12) errors.push(`${l.id} key note ${j}: diff ${d}`); else { counts.ebytKey++; counts.ebytKeyOct[d] = (counts.ebytKeyOct[d] || 0) + 1; }
   });
+  if (JSON.stringify(S.shapes) !== JSON.stringify(l.shapes)) errors.push(l.id + ": shapes mode must keep guitar frets");
+});
+g.ldb.forEach((l, i) => {
+  const S = ls.ldb[i], K = lk.ldb[i];
+  if (S.tuning !== "guitarlele" || K.tuning !== "guitarlele") errors.push(l.id + " tuning");
+  if (S.id !== l.id || K.id !== l.id) errors.push(l.id + " order");
+  for (const voice of ["v1", "v2"]) {
+    if (l[voice].length !== S[voice].length || l[voice].length !== K[voice].length) {
+      errors.push(`${l.id} ${voice} length guitar ${l[voice].length} shapes ${S[voice].length} key ${K[voice].length}`);
+      continue;
+    }
+    l[voice].forEach((m, j) => {
+      if (S[voice][j] - m !== 5) errors.push(`${l.id} ${voice} shapes note ${j}: ${S[voice][j]} vs ${m}`); else counts.ldbShapes++;
+      const d = K[voice][j] - m;
+      if (((d % 12) + 12) % 12) errors.push(`${l.id} ${voice} key note ${j}: diff ${d} (${K[voice][j]} vs ${m})`);
+      else { counts.ldbKey++; counts.ldbKeyOct[d] = (counts.ldbKeyOct[d] || 0) + 1; }
+    });
+  }
   if (JSON.stringify(S.shapes) !== JSON.stringify(l.shapes)) errors.push(l.id + ": shapes mode must keep guitar frets");
 });
 console.log(JSON.stringify(counts));

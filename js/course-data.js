@@ -47,6 +47,7 @@ export const UNITS = [
   { id: "u9", title: "Tunes", blurb: "Short original settings of public-domain melodies, plus one original study in place of Freight Train." },
   { id: "u10", open: true, title: "Song study: Every Breath You Take", blurb: "The Police (Sting, 1983). Andy Summers’ ringing add9 arpeggio riff in the original key of A♭, standard tuning, no capo. Open any time — this unit is not locked. Chords, picking and drills only; no lyrics." },
   { id: "u11", open: true, title: "Song study: Asturias (Leyenda)", blurb: "Isaac Albéniz (piano original in G minor, 1892) in the standard guitar key of E minor after Segovia’s transcription — standard tuning, no capo. The thumb plays the melody while i and m keep the open B string ringing as a pedal. Open any time — this unit is not locked." },
+  { id: "u12", open: true, title: "Song study: Little Drummer Boy", blurb: "An original drum-carol march in G: a thumb drum, four soft taps, then a melody-and-bass tune in two phrases. Open any time — this unit is not locked. Instrumental teaching arrangement; no lyrics." },
 ];
 
 const Gpat = "p6.3:2@R i3.0@c p4.0@5 m2.0@c p6.3:2@R i3.0@c p4.0@5 m1.3:4@c";
@@ -572,4 +573,122 @@ ${ped("5.7:1", "5.7:1", "5.7:1", "5.7:1", "5.7:1", "5.7:1")} |
 (i6.7:1+i5.9:3+i4.9:4+i3.8:2+i2.7:1+i1.7:1)~/q (i6.7:1+i5.9:3+i4.9:4+i3.8:2+i2.7:1+i1.7:1)~/q (i6.7:1+i5.9:3+i4.9:4+i3.8:2+i2.7:1+i1.7:1)~/q |
 (i6.7:1+i5.9:3+i4.9:4+i3.8:2+i2.7:1+i1.7:1)~/hd |
 (i6.0+i5.2:2+i4.2:3+i3.0+i2.0+i1.0)~/hd` },
+);
+
+/* ---------------- Song study: Little Drummer Boy — original drum-carol march in G ----------------
+   The 1941 carol is still in copyright, so this is not a transcription and it has no lyrics.
+   One march cell (thumb on 1 and 4, four taps on 2-and and 3-and), then an original melody
+   in two phrases over an alternating root–fifth bass. Guitarlele tabs live on leleKey. */
+const LDB_CREDIT = "Original drum-carol study for this coach. Not a transcription of “The Little Drummer Boy” (Katherine K. Davis, 1941) — no lyrics, and the tune is new. It trains the marching thumb-and-tap texture, then a melody with bass.";
+const LDB_TIPS = [
+  "Thumb late on beat 4: the second boom belongs to the drum. Count 1, 2-and, 3-and, 4 out loud until beat 4 is automatic.",
+  "Taps louder than the bass: index and middle are a soft snare. The thumb is the drum you could march to.",
+  "Changing late: the chord moves on the last eighth of the bar, while beat 4 is still sounding. The next root must already be down.",
+  "Melody buried: in the phrases, the top voice is a little louder than the thumb. Practise the tune alone, then the thumb alone, then both.",
+];
+const LDB = { tuning: "standard", key: "gmajor", meter: [4, 4], strictBass: true, credit: LDB_CREDIT, tips: LDB_TIPS, goals: [60, 72, 88], tempo: 60 };
+
+const cellG = "p6.3:2@R/q i3.0@c m2.0@c i3.0@c m2.0@c p4.0@5/q";
+const cellC = "p5.3:3@R/q i3.0@c m2.1:1@c i3.0@c m2.1:1@c p6.3:4@5/q";
+const cellD = "p4.0@R/q i3.2:1@c m2.3:3@c i3.2:1@c m2.3:3@c p5.0@5/q";
+const bassG = "p6.3:2@R/q p4.0@5/q p6.3:2@R/q p4.0@5/q";
+const bassC = "p5.3:3@R/q p6.3:4@5/q p5.3:3@R/q p6.3:4@5/q";
+const bassD = "p4.0@R/q p5.0@5/q p4.0@R/q p5.0@5/q";
+const bassEm = "p6.0@R/q p5.2:2@5/q p6.0@R/q p5.2:2@5/q";
+const call1 = "i2.3:3@m/q a1.0@m m1.2:1@m a1.3:4@m m1.2:1@m i2.3:3@m/q";
+const call2 = "m2.0@m/q a1.3:4@m m1.2:1@m a1.3:4@m m2.0@m i2.3:3@m/q";
+const call3 = "a1.0@m/q i3.0@m m2.1:1@m a1.0@m i3.0@m m2.1:1@m/q";
+const call4 = "i2.3:3@m/q m2.0@m a1.3:4@m m2.0@m a1.0@m i3.0@m/q";
+const ans1 = "m1.2:2@m/q i2.3:3@m m1.2:2@m a1.0@m i2.3:3@m m1.2:2@m/q";
+const ans2 = "a1.0@m/q a1.3:4@m i1.2:1@m a1.3:4@m a1.0@m m2.0@m/q";
+const ringG = "a1.3:4@m/w";
+const ringC = "a1.0@m/w";
+const ringD = "a1.2:2@m/w";
+const bars = (...xs) => xs.join(" |\n");
+
+const kCellG = "p4.0@R/q i4.0@c a1.2:2@c i4.0@c a1.2:2@c p5.0@5/q";
+const kCellC = "p6.3:2@R/q i4.0@c m3.0@c i4.0@c m3.0@c p4.0@5/q";
+const kCellD = "p5.0@R/q m1.0@c i3.2:2@c m1.0@c i3.2:2@c p4.2:1@5/q";
+const kBassG = "p4.0@R/q p5.0@5/q p4.0@R/q p5.0@5/q";
+const kBassC = "p6.3:2@R/q p4.0@5/q p6.3:2@R/q p4.0@5/q";
+const kBassD = "p5.0@R/q p4.2:1@5/q p5.0@R/q p4.2:1@5/q";
+const kBassEm = "p5.2:1@R/q p6.2:1@5/q p5.2:1@R/q p6.2:1@5/q";
+const kCall1 = "i3.2:1@m/q m2.0@m i2.2:2@m m2.3:3@m i2.2:2@m i3.2:1@m/q";
+const kCall2 = "a1.2:2@m/q m2.3:3@m i2.2:2@m m2.3:3@m a1.2:2@m i3.2:1@m/q";
+const kCall3 = "m2.0@m/q i2.3:3@m m3.0@m m2.0@m i2.3:3@m a1.3:4@m/q";
+const kCall4 = "i3.2:1@m/q a1.2:2@m m2.3:3@m a1.2:2@m m2.0@m m2.3:3@m/q";
+const kAns1 = "m2.2:3@m/q i3.2:2@m m2.2:3@m m2.0@m i3.2:2@m m2.2:3@m/q";
+const kAns2 = "m2.0@m/q i4.0@m i2.2:2@m i4.0@m m2.0@m i4.4:3@m/q";
+const kRingG = "m2.3:3@m/w";
+const kRingC = "m2.0@m/w";
+const kRingD = "m2.2:3@m/w";
+
+LESSONS.push(
+  { id: "ldb-cell", unit: "u12", ...LDB, title: "The march cell: boom, four taps, boom",
+    explain: "Everything in this study grows from one bar. Count 1, 2-and, 3-and, 4. The thumb is the bass drum: the chord’s root on beat 1, its fifth on beat 4. Index and middle are the lighter taps, two on beat 2 and two on beat 3. On G the taps are the open 3rd string and the open 2nd string (G and B). On C they are the open 3rd string and C on the 2nd string, fret 1. On D they are A (3rd string, fret 2, finger 1) and D (2nd string, fret 3, finger 3). Hold the whole chord so the taps ring into each other. Loop G–C–D–G until the thumb does not hesitate at the change. Start at 60; a relaxed march sits near 88.",
+    fingers: "G: thumb 6th fret 3 then open 4th; taps open 3rd and open 2nd. C: thumb 5th fret 3 then 6th fret 3; taps open 3rd and 2nd fret 1. D: thumb open 4th then open 5th; taps 3rd fret 2 and 2nd fret 3.",
+    chords: ["G", "C", "D", "G"],
+    leleKey: {
+      chords: ["glk_G", "glk_C", "glk_D", "glk_G"],
+      v1: bars(kCellG, kCellC, kCellD, kCellG),
+      explain: "Guitarlele, original key (G). Same march: thumb on beats 1 and 4, four taps on 2-and and 3-and. The grips change so it still sounds in G. G is your guitar D shape — open 4th string is the root, open 5th is the fifth, and the taps restrike that open G then add B on the 1st string, fret 2. C is your guitar G shape — root on the 6th string fret 3, taps the open 4th (G) and the open 3rd (C), fifth the open 4th again on beat 4. D is your guitar A shape — open 5th is the root, taps are the open 1st (A) and D on the 3rd string fret 2, fifth is the 4th string fret 2. Count 1, 2-and, 3-and, 4.",
+      fingers: "G (guitar D shape): open 4th, open 5th, 1st string fret 2. C (guitar G shape): 6th fret 3, open 4th, open 3rd. D (guitar A shape): open 5th, open 1st, 3rd fret 2, 4th fret 2.",
+    },
+    v1: bars(cellG, cellC, cellD, cellG) },
+
+  { id: "ldb-call", unit: "u12", ...LDB, title: "Phrase 1 — the call",
+    explain: "Four bars, G G C G, and the tune uses the march rhythm: a quarter, four eighths, a quarter. Bar 1 climbs D–E–F♯–G and steps back. Bar 2 answers B–G–F♯–G–B–D. Bar 3 is C, spelling E–G–C with the chord held (finger 1 stays on the 2nd string). Bar 4 comes home to G and lands on the open 3rd string. The thumb never plays the tune: under G it is root then fifth (6th fret 3, open 4th), under C it is root then fifth (5th fret 3, 6th fret 3). Sing the top voice a little louder. If the two parts tangle, play the melody alone for a loop, then the thumb alone, then both at 60.",
+    fingers: "Melody on strings 1–3. G shape stays down (finger 4 on the high G). C shape stays down (finger 1 on the 2nd string, fret 1). Thumb on 6, 5 and 4 only.",
+    chords: ["G", "G", "C", "G"],
+    leleKey: {
+      chords: ["glk_G", "glk_G", "glk_C", "glk_G"],
+      v1: bars(kCall1, kCall2, kCall3, kCall4),
+      v2: bars(kBassG, kBassG, kBassC, kBassG),
+      explain: "Guitarlele, original key. The call is still G G C G, same rhythm, same pitches. G is the guitar D shape: the climb D–E–F♯–G sits on the 3rd string fret 2 and the 2nd string (open, fret 2, fret 3). Bar 2 answers on the 1st string fret 2 (B) and that same 2nd-string G. Bar 3 is C, your guitar G shape: E on the open 2nd, G on the 2nd string fret 3, C on the open 3rd, and a high C on the 1st string fret 3 (finger 4). Thumb under G: open 4th then open 5th. Thumb under C: 6th string fret 3 then the open 4th.",
+      fingers: "G: fingers 1 · 3 · 2 on strings 3 · 2 · 1 (frets 2 · 3 · 2), bass open 4th and open 5th. C: guitar G shape, bass 6th fret 3 and open 4th.",
+    },
+    v1: bars(call1, call2, call3, call4),
+    v2: bars(bassG, bassG, bassC, bassG) },
+
+  { id: "ldb-answer", unit: "u12", ...LDB, title: "Phrase 2 — the answer",
+    explain: "The answer moves. Bar 1 is D: F♯–D–F♯–E–D–F♯, the little D triangle held (finger 2 on the 1st string, finger 3 on the 2nd). The open E is a stepping stone, not a new chord. Bar 2 is Em: E–G–F♯–G–E–B, all on the 1st string except the last B, with the thumb on the open 6th and B on the 5th string fret 2. Bar 3 repeats the C figure from the call. Bar 4 is the same G landing, so the two phrases share a doorway. Keep the march in the thumb — root, fifth, root, fifth — even when the left hand is busy with F♯.",
+    fingers: "D triangle on strings 1–3, thumb on open 4th and open 5th. Em: fingers 2 and 3 for the chord, melody mostly on the 1st string. Then C, then G.",
+    chords: ["D", "Em", "C", "G"],
+    leleKey: {
+      chords: ["glk_D", "glk_Em", "glk_C", "glk_G"],
+      v1: bars(kAns1, kAns2, kCall3, kCall4),
+      v2: bars(kBassD, kBassEm, kBassC, kBassG),
+      explain: "Guitarlele, original key. Bar 1 sounds D, fingered as your guitar A shape: F♯ is the 2nd string fret 2 (finger 3), D is the 3rd string fret 2 (finger 2), and the open 2nd string is the passing E. Thumb: open 5th (D) then 4th string fret 2 (A). Bar 2 sounds Em: finger 1 barres the 6th and 5th strings at fret 2 (B and E — that pair is the bass), the tune sits on the open 2nd (E), the open 4th (G) and a B on the 4th string fret 4. Bars 3–4 are the C shape and the G landing you already played in the call.",
+      fingers: "D: guitar A shape, fingers 1 · 2 · 3 at fret 2 on strings 4 · 3 · 2. Em: finger 1 on strings 6 and 5 at fret 2. C: guitar G shape. G: guitar D shape.",
+    },
+    v1: bars(ans1, ans2, call3, call4),
+    v2: bars(bassD, bassEm, bassC, bassG) },
+
+  { id: "ldb-refrain", unit: "u12", ...LDB, title: "The drum refrain",
+    explain: "Between phrases the drum comes back to the front. A single melody note rings for the whole bar — high G, open E, F♯, high G — and underneath it the march cell from the first lesson plays unchanged. The long note is the singer holding one syllable while the drum keeps walking. Because that note is on the 1st string, the taps stay on strings 2 and 3 and the thumb stays on the bass. Let the 1st string ring; don’t restrike it. G–C–D–G, same chords as the cell, now with the drone on top.",
+    fingers: "Whole-note drone on the 1st string: G fret 3 finger 4, open E, F♯ fret 2 finger 2, G again. Cell underneath, exactly as in the first lesson.",
+    chords: ["G", "C", "D", "G"],
+    leleKey: {
+      chords: ["glk_G", "glk_C", "glk_D", "glk_G"],
+      v1: bars(kRingG, kRingC, kRingD, kRingG),
+      v2: bars(kCellG, kCellC, kCellD, kCellG),
+      explain: "Guitarlele, original key. The drone moves to the 2nd string so the march cell can keep its taps. Over G (guitar D shape) hold G on the 2nd string fret 3, finger 3, for the whole bar. Over C (guitar G shape) hold the open 2nd string, E. Over D (guitar A shape) hold F♯ on the 2nd string fret 2, finger 3. The cell underneath is the one from the first guitarlele lesson: it never uses the 2nd string, so the drone can ring.",
+      fingers: "Drone on the 2nd string: fret 3 finger 3, open, fret 2 finger 3, fret 3 again. Cell on the other strings.",
+    },
+    v1: bars(ringG, ringC, ringD, ringG),
+    v2: bars(cellG, cellC, cellD, cellG) },
+
+  { id: "ldb-all", unit: "u12", ...LDB, title: "All together: drum, call, answer, refrain",
+    explain: "The whole march, twelve bars. Bars 1–2 are the drum alone on G, so you can find the tempo. Bars 3–6 are the call (G G C G). Bars 7–10 are the answer (D Em C G). Bars 11–12 are the refrain: the high G rings and the cell walks underneath, twice. Practise plan: (1) 60 bpm with Loop and Click until you can pass the four seams — drum into call, call into answer, answer into refrain — without a gap. (2) 72. (3) 88, a walking march. Only move up when the thumb is still boring and the tune still sings.",
+    fingers: "Same shapes as the earlier lessons. Nothing new to grab — the work is joining the phrases without resetting your hands.",
+    chords: ["G", "G", "G", "G", "C", "G", "D", "Em", "C", "G", "G", "G"],
+    leleKey: {
+      chords: ["glk_G", "glk_G", "glk_G", "glk_G", "glk_C", "glk_G", "glk_D", "glk_Em", "glk_C", "glk_G", "glk_G", "glk_G"],
+      v1: bars(kCellG, kCellG, kCall1, kCall2, kCall3, kCall4, kAns1, kAns2, kCall3, kCall4, kRingG, kRingG),
+      v2: bars("r/w", "r/w", kBassG, kBassG, kBassC, kBassG, kBassD, kBassEm, kBassC, kBassG, kCellG, kCellG),
+      explain: "Guitarlele, original key (G). Twelve bars: two of the G march cell alone, the call, the answer, then the high G drone over the cell twice. Shapes, in order: guitar D shape (sounds G), guitar G shape (sounds C), guitar A shape (sounds D), the fret-2 Em barre on strings 6 and 5, then back. Same tempo ladder: 60, then 72, then 88, and only after the seams are clean.",
+      fingers: "G = guitar D shape. C = guitar G shape. D = guitar A shape. Em = finger 1 on strings 6 and 5 at fret 2.",
+    },
+    v1: bars(cellG, cellG, call1, call2, call3, call4, ans1, ans2, call3, call4, ringG, ringG),
+    v2: bars("r/w", "r/w", bassG, bassG, bassC, bassG, bassD, bassEm, bassC, bassG, cellG, cellG) },
 );

@@ -14,6 +14,8 @@ const GROUPS = [
   { title: "Guitarlele (A D G C E A) · Every Breath You Take — match original key (A♭)", ids: ["Abadd9", "Fmadd9", "Dbadd9", "Ebadd9", "Gbadd9", "Fbadd9"].map((i) => "glk_" + i) },
   { title: "Guitarlele · Every Breath You Take beginner (G) — match key", ids: ["Gadd9", "Emadd9", "Cadd9", "Dadd9"].map((i) => "glk_" + i) },
   { title: "Guitarlele · guitar shapes as-is (sound a 4th higher)", ids: ["Abadd9", "Fmadd9", "Dbadd9", "Ebadd9", "Gbadd9", "Fbadd9", "Gadd9", "Emadd9", "Cadd9", "Dadd9"].map((i) => "gls_" + i) },
+  { title: "Guitarlele · Little Drummer Boy — match original key (G)", ids: ["G", "C", "D", "Em"].map((i) => "glk_" + i) },
+  { title: "Guitarlele · Little Drummer Boy — guitar shapes (sound in C)", ids: ["G", "C", "D", "Em"].map((i) => "gls_" + i) },
 ];
 export function usedIn(id) { return LESSONS.filter((l) => chordsOf(l).includes(id)); }
 export function renderChordLibrary(root) {
